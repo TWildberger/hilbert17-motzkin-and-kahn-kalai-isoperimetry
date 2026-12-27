@@ -1,0 +1,113 @@
+version: v0.4
+project:
+  name: "Motzkin's Non-SOS Polynomial (Hilbert 17) and p-Biased Discrete Isoperimetry & Weak Kahn-Kalai Optimality"
+  description: >-
+    Stock-Mathlib Lean 4.36.0 formalization proving three theorems across
+    FormalConjectures/HilbertProblems/17.lean and FormalConjectures/Mathoverflow/10799.lean
+    with 0 sorrys (outside Challenge.lean stubs) and 0 native_decide
+    ([propext, Classical.choice, Quot.sound] only):
+    (1) Hilbert17.f_not_sum_of_squares: Motzkin's nonnegative polynomial
+    f(x, y) = x^4 y^2 + x^2 y^4 - 3 x^2 y^2 + 1 cannot be written as a sum of squares in R[x, y];
+    (2) Mathoverflow10799.discrete_isoperimetric_inequality: the p-biased Hamming-cube edge
+    isoperimetric inequality I^p(F) >= mu_p(F) log_p(mu_p(F)) / p for monotone families F and 0 < p < 1;
+    and (3) Mathoverflow10799.mathoverflow_10799.variants.weak_kahn_kalai: Kahn and Kalai's (2006)
+    logarithmic optimality theorem on [n^(-epsilon) t, t] at critical probability mu_t(F) = 1/2 via
+    Russo's derivative formula d/dp mu_p(F) = I^p(F).
+  authors:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+classification:
+  arxiv:
+  - math.CO
+  - math.AG
+  - math.PR
+  msc2020:
+  - '14P99'
+  - '05D05'
+  - '60C05'
+  - '68V20'
+sources:
+- title: "The arithmetic-geometric inequality"
+  authors:
+  - Theodore S. Motzkin
+  type: paper
+  relationship: formalizes
+  id: https://en.wikipedia.org/wiki/Motzkin_polynomial
+  location: "Inequalities (ed. O. Shisha), Academic Press (1967), 205-224"
+  note: >-
+    Exhibits x^4 y^2 + x^2 y^4 - 3 x^2 y^2 + 1 >= 0 and proves it is not a sum of polynomial squares.
+- title: "Thresholds and expectation thresholds"
+  authors:
+  - Jeff Kahn
+  - Gil Kalai
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/math/0603218
+  location: "Combinatorics, Probability and Computing 16(3) (2007), 495-502"
+  note: >-
+    Reviews the p-biased discrete isoperimetric inequality and establishes weak logarithmic
+    isoperimetric optimality on polynomially wide intervals [n^(-epsilon) t, t].
+- title: "Formal Conjectures: HilbertProblems/17.lean and Mathoverflow/10799.lean"
+  authors:
+  - The Formal Conjectures Authors
+  type: repository
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures/blob/5f2098d5aa4410777edbbc2d49b5b8671eec7835/FormalConjectures/Mathoverflow/10799.lean
+  note: >-
+    Upstream Lean 4 theorem statements for Hilbert17.f_not_sum_of_squares,
+    Mathoverflow10799.discrete_isoperimetric_inequality, and
+    Mathoverflow10799.mathoverflow_10799.variants.weak_kahn_kalai.
+status:
+  scope: >-
+    Complete stock-Mathlib Lean 4.36.0 proofs of all three theorems declared in comparator.json
+    (0 sorrys outside Challenge.lean stubs, 0 native_decide, standard axioms only).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Under the direction of Tyler Wildberger, clean-room stock-Mathlib Lean 4.36.0 proofs were
+      developed and verified via Audit.lean collectAxioms and leanchecker --fresh Solution.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed by Tyler Wildberger against Motzkin (1967), Kahn-Kalai (2006/2007),
+    FormalConjectures/HilbertProblems/17.lean, and FormalConjectures/Mathoverflow/10799.lean.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Mathoverflow10799
+  statements:
+  - source: "Motzkin (1967) / FormalConjectures/HilbertProblems/17.lean non-SOS polynomial"
+    lean: Hilbert17.f_not_sum_of_squares
+    module: Solution
+    status: proved
+    note: "Proves Motzkin's polynomial f(x, y) is not a sum of squares in MvPolynomial (Fin 2) R."
+  - source: "p-biased Hamming-cube discrete isoperimetric inequality (Mathoverflow/10799.lean)"
+    lean: Mathoverflow10799.discrete_isoperimetric_inequality
+    module: Solution
+    status: proved
+    note: "Proves edgeBoundary n p F >= m * Real.logb p m / p for monotone F and 0 < p < 1."
+  - source: "Kahn & Kalai (2006) weak logarithmic threshold optimality (Mathoverflow/10799.lean)"
+    lean: Mathoverflow10799.mathoverflow_10799.variants.weak_kahn_kalai
+    module: Solution
+    status: proved
+    note: "Proves existence of p in [n^(-epsilon) t, t] satisfying IsOptimalWith C p F via Russo's formula."
+acknowledgements: >-
+  Lean 4, Mathlib, Comparator, Google DeepMind Formal Conjectures, Theodore S. Motzkin,
+  Jeff Kahn, and Gil Kalai.

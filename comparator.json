@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Hilbert17.f_not_sum_of_squares",
+    "Mathoverflow10799.discrete_isoperimetric_inequality",
+    "Mathoverflow10799.mathoverflow_10799.variants.weak_kahn_kalai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
